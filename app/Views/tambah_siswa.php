@@ -53,7 +53,7 @@ Sistem Presensi Siswa
 <a href="<?= base_url('presensi') ?>">Presensi</a>
 </li>
 
-<li>
+<li> 
 <a href="<?= base_url('presensi/riwayat') ?>">Laporan Presensi</a>
 </li>
 

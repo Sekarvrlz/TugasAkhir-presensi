@@ -33,17 +33,15 @@ $routes->get('siswa/hapus/(:num)', 'Siswa::hapus/$1');
 $routes->get('siswa/data', 'Siswa::data');
 
 
-// =======================
-// DATA GURU
-// =======================
-
-$routes->get('guru', 'Guru::index');
+$routes->get('guru/data', 'Guru::data');
 $routes->get('guru/tambah', 'Guru::tambah');
 $routes->post('guru/simpan', 'Guru::simpan');
-$routes->get('guru/edit/(:num)', 'Guru::edit/$1');
-$routes->post('guru/update/(:num)', 'Guru::update/$1');
-$routes->get('guru/hapus/(:num)', 'Guru::hapus/$1');
-
+$routes->get('guru/hapus/(:any)', 'Guru::hapus/$1');
+$routes->get('guru/edit/(:any)', 'Guru::edit/$1');
+$routes->post('guru/update/(:any)', 'Guru::update/$1');
+$routes->get('guru/login', 'Guru::login');
+$routes->post('guru/loginProcess', 'Guru::loginProcess');
+$routes->get('guru/logout', 'Guru::logout');
 
 // =======================
 // JADWAL PRESENSI
@@ -57,13 +55,11 @@ $routes->post('jadwal/update/(:num)', 'Jadwal::update/$1');
 $routes->get('jadwal/hapus/(:num)', 'Jadwal::hapus/$1');
 
 
-// =======================
-// PRESENSI
-// =======================
-
 $routes->get('presensi', 'Presensi::index');
+$routes->get('presensi/data', 'Presensi::data');  // ✅ fixed
 $routes->post('presensi/simpan', 'Presensi::simpan');
 $routes->get('presensi/riwayat', 'Presensi::riwayat');
+$routes->get('presensi/hapus/(:num)', 'Presensi::hapus/$1');
 
 
 // =======================
