@@ -9,7 +9,7 @@ class GuruModel extends Model
     protected $table = 'data_guru';
     protected $primaryKey = 'id_guru';
 
-    protected $allowedFields = ['id_guru', 'nama', 'email', 'password'];
+    protected $allowedFields = ['id_guru', 'nama', 'npm', 'email', 'password'];
 
     protected $useTimestamps = false;
 }

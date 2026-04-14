@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Controllers;
+
 use App\Models\PresensiModel;
 
 class Dashboard extends BaseController
@@ -13,10 +15,9 @@ class Dashboard extends BaseController
 
     public function index()
     {
-        // Ambil jumlah presensi berdasarkan status per hari
+        // Ambil jumlah presensi hari ini
         $dataPresensi = $this->presensiModel->getPresensiPerHari();
 
-        // Kirim ke view
         $data = [
             'masuk' => $dataPresensi['masuk'],
             'tidak' => $dataPresensi['tidak']

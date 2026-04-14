@@ -84,6 +84,7 @@ class Guru extends BaseController
                 session()->set([
                     'id_guru' => $guru['id_guru'],
                     'nama'    => $guru['nama'],
+                    'npm'     => $guru['npm'],
                     'email'   => $guru['email'],
                     'login'   => true
                 ]);

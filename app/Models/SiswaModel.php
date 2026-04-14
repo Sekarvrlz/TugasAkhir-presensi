@@ -6,11 +6,9 @@ use CodeIgniter\Model;
 
 class SiswaModel extends Model
 {
-
-    protected $table = 'siswa';
-
-    protected $primaryKey = 'id';
-
+    protected $table      = 'siswa';
+    protected $primaryKey = 'id_siswa';   // Sesuai dengan database
+    protected $returnType = 'array';
     protected $allowedFields = [
         'nama',
         'no_induk',
@@ -18,5 +16,4 @@ class SiswaModel extends Model
         'id_rfid',
         'foto'
     ];
-
 }

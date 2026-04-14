@@ -20,9 +20,6 @@ $routes->get('logout', 'Auth::logout');
 $routes->get('dashboard', 'Dashboard::index');
 
 
-// =======================
-// DATA SISWA
-// =======================
 
 $routes->get('siswa', 'Siswa::index');
 $routes->get('siswa/tambah', 'Siswa::tambah');
@@ -31,7 +28,6 @@ $routes->get('siswa/edit/(:num)', 'Siswa::edit/$1');
 $routes->post('siswa/update/(:num)', 'Siswa::update/$1');
 $routes->get('siswa/hapus/(:num)', 'Siswa::hapus/$1');
 $routes->get('siswa/data', 'Siswa::data');
-
 
 $routes->get('guru/data', 'Guru::data');
 $routes->get('guru/tambah', 'Guru::tambah');
@@ -43,9 +39,7 @@ $routes->get('guru/login', 'Guru::login');
 $routes->post('guru/loginProcess', 'Guru::loginProcess');
 $routes->get('guru/logout', 'Guru::logout');
 
-// =======================
-// JADWAL PRESENSI
-// =======================
+
 
 $routes->get('jadwal', 'Jadwal::index');
 $routes->get('jadwal/tambah', 'Jadwal::tambah');
@@ -56,15 +50,14 @@ $routes->get('jadwal/hapus/(:num)', 'Jadwal::hapus/$1');
 
 
 $routes->get('presensi', 'Presensi::index');
-$routes->get('presensi/data', 'Presensi::data');  // ✅ fixed
+$routes->get('presensi/data', 'Presensi::data');
+$routes->get('presensi/tambah', 'Presensi::tambah');
 $routes->post('presensi/simpan', 'Presensi::simpan');
+$routes->get('presensi/edit/(:segment)', 'Presensi::edit/$1');
+$routes->post('presensi/update/(:segment)', 'Presensi::update/$1');
+$routes->get('presensi/hapus/(:segment)', 'Presensi::hapus/$1');
 $routes->get('presensi/riwayat', 'Presensi::riwayat');
-$routes->get('presensi/hapus/(:num)', 'Presensi::hapus/$1');
 
-
-// =======================
-// API UNTUK IOT / ORANGE PI
-// =======================
 
 $routes->post('api/presensi', 'Api\PresensiApi::store');
 
