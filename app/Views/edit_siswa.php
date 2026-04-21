@@ -13,7 +13,7 @@
         <div class="title">Sistem Presensi Siswa</div>
     </div>
     <div class="logo">
-        <img src="<?= base_url('logo.png') ?>" alt="Logo">
+        <img src="<?= base_url('assets/logo.png') ?>" alt="Logo">
     </div>
 </div>
 
@@ -27,6 +27,13 @@
             <li><a href="<?= base_url('siswa/data') ?>"><b>Data Siswa</b></a></li>
             <li><a href="<?= base_url('presensi') ?>">Data Presensi</a></li>
             <li><a href="<?= base_url('presensi/riwayat') ?>">Laporan Presensi</a></li>
+        </ul>
+        <ul class="menu-bawah">
+            <li>
+                <a href="#" onclick="openLogoutModal()" style="color:#e74c3c; font-weight:bold;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </li>
         </ul>
     </div>
 

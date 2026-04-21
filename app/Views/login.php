@@ -26,11 +26,11 @@
         }
 
         .login-card {
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255,255,255,0.25);
             backdrop-filter: blur(10px);
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
 
         h2 {
@@ -71,7 +71,6 @@
             background: transparent;
         }
 
-        /* Label naik hanya saat fokus atau sudah diisi */
         .input-box input:focus + label,
         .input-box input:not(:placeholder-shown) + label {
             top: -10px;
@@ -95,26 +94,6 @@
             background: #254d76;
         }
 
-        .captcha-box {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-
-        #captchaCanvas {
-            background: #f1f1f1;
-            border-radius: 8px;
-            cursor: pointer;
-            border: 1px solid #ccc;
-        }
-
-        .refresh-text {
-            text-align: center;
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 10px;
-        }
-
         .error {
             color: red;
             margin-bottom: 15px;
@@ -129,7 +108,7 @@
     <div class="login-card">
 
         <h2>Welcome Back</h2>
-        <p class="subtitle">Masuk ke sistem presensi</p>
+        <p class="subtitle">Masuk ke Sistem Presensi</p>
 
         <!-- ERROR -->
         <?php if(session()->getFlashdata('error')): ?>
@@ -140,10 +119,13 @@
 
         <form action="<?= base_url('login') ?>" method="post">
 
-            <!-- USERNAME -->
+            <!-- CSRF -->
+            <?= csrf_field(); ?>
+
+            <!-- USERNAME / EMAIL -->
             <div class="input-box">
                 <input type="text" name="username" placeholder=" " required>
-                <label>Username</label>
+                <label>Username / Email</label>
             </div>
 
             <!-- PASSWORD -->
@@ -152,22 +134,6 @@
                 <label>Password</label>
             </div>
 
-            <!-- CAPTCHA CANVAS -->
-            <div class="captcha-box">
-                <canvas id="captchaCanvas" width="160" height="50"></canvas>
-            </div>
-
-            <div class="refresh-text">Klik captcha untuk refresh</div>
-
-            <!-- CAPTCHA INPUT -->
-            <div class="input-box">
-                <input type="text" name="captcha" placeholder=" " required>
-                <label>Masukkan Captcha</label>
-            </div>
-
-            <!-- SIMPAN CAPTCHA ASLI -->
-            <input type="hidden" id="captchaText" value="<?= $captcha ?>">
-
             <!-- BUTTON -->
             <button type="submit" class="btn-login">Login</button>
 
@@ -175,74 +141,6 @@
 
     </div>
 </div>
-
-<!-- SCRIPT CAPTCHA -->
-<script>
-const canvas = document.getElementById("captchaCanvas");
-const ctx = canvas.getContext("2d");
-
-function drawCaptcha() {
-    const text = document.getElementById("captchaText").value;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Background
-    ctx.fillStyle = "#f7f7f7";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Noise dots
-    for (let i = 0; i < 50; i++) {
-        ctx.fillStyle = "rgba(0,0,0,0.2)";
-        ctx.beginPath();
-        ctx.arc(
-            Math.random() * canvas.width,
-            Math.random() * canvas.height,
-            1,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
-    }
-
-    // Random lines
-    for (let i = 0; i < 5; i++) {
-        ctx.strokeStyle = "rgba(0,0,0,0.3)";
-        ctx.beginPath();
-        ctx.moveTo(
-            Math.random() * canvas.width,
-            Math.random() * canvas.height
-        );
-        ctx.lineTo(
-            Math.random() * canvas.width,
-            Math.random() * canvas.height
-        );
-        ctx.stroke();
-    }
-
-    // Captcha text
-    ctx.font = "bold 26px Segoe UI";
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "center";
-
-    for (let i = 0; i < text.length; i++) {
-        const x = 30 + i * 25;
-        const y = canvas.height / 2;
-        const angle = (Math.random() - 0.5) * 0.5;
-
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(angle);
-        ctx.fillStyle = `rgb(${Math.random()*120},${Math.random()*120},${Math.random()*120})`;
-        ctx.fillText(text[i], 0, 0);
-        ctx.restore();
-    }
-}
-
-// Refresh captcha visual
-canvas.addEventListener("click", drawCaptcha);
-
-// Initial load
-window.onload = drawCaptcha;
-</script>
 
 </body>
 </html>

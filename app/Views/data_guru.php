@@ -68,12 +68,17 @@
             margin-top: 60px;
         }
 
-        /* ================= SIDEBAR ================= */
-        .sidebar {
+         .sidebar {
             width: 230px;
             background: #34495e;
-            min-height: calc(100vh - 60px);
-            transition: all 0.3s ease;
+            height: calc(100vh - 60px);
+            position: fixed;
+            top: 60px;
+            left: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
         }
 
         .sidebar.hide {
@@ -98,12 +103,21 @@
         .sidebar ul li a.active {
             background: #1abc9c;
         }
+        .menu-atas {
+        list-style: none;
+        padding: 20px 0;
+        }
 
-        /* ================= CONTENT ================= */
+        .menu-bawah {
+        padding-bottom: 20px;
+        }
+
         .content {
             flex: 1;
             padding: 30px;
+            margin-left: 230px;
         }
+
 
         .table-container {
             background: #fff;
@@ -202,6 +216,8 @@
                 padding: 8px;
             }
         }
+
+     
     </style>
 </head>
 <body>
@@ -213,7 +229,7 @@
         <div class="title">Sistem Presensi Siswa</div>
     </div>
     <div class="logo">
-        <img src="<?= base_url('logo.png') ?>" alt="Logo">
+        <img src="<?= base_url('assets/logo.png') ?>" alt="Logo">
     </div>
 </div>
 
@@ -227,6 +243,13 @@
             <li><a href="<?= base_url('siswa/data') ?>">Data Siswa</a></li>
             <li><a href="<?= base_url('presensi') ?>">Data Presensi</a></li>
             <li><a href="<?= base_url('presensi/riwayat') ?>">Laporan Presensi</a></li>
+        </ul>
+        <ul class="menu-bawah">
+            <li>
+                <a href="#" onclick="openLogoutModal()" style="color:#e74c3c; font-weight:bold;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </li>
         </ul>
     </div>
 
@@ -268,15 +291,15 @@
                             <?php foreach ($guru as $g) : ?>
                                 <tr>
                                     <td><?= $no++ ?></td>
-                                    <td><?= esc(is_array($g) ? $g['id_guru'] : $g->id_guru) ?></td>
+                                    <td><?= esc(is_array($g) ? $g['npm'] : $g->npm) ?></td>
                                     <td><?= esc(is_array($g) ? $g['nama'] : $g->nama) ?></td>
                                     <td><?= esc(is_array($g) ? $g['email'] : $g->email) ?></td>
                                     <td>
-                                        <a href="<?= base_url('guru/edit/' . (is_array($g) ? $g['id_guru'] : $g->id_guru)) ?>" 
+                                        <a href="<?= base_url('guru/edit/' . (is_array($g) ? $g['npm'] : $g->npm)) ?>" 
                                            class="btn btn-edit">
                                            <i class="fa-solid fa-pen"></i> Edit
                                         </a>
-                                        <a href="<?= base_url('guru/hapus/' . (is_array($g) ? $g['id_guru'] : $g->id_guru)) ?>" 
+                                        <a href="<?= base_url('guru/hapus/' . (is_array($g) ? $g['npm'] : $g->npm)) ?>" 
                                            class="btn btn-hapus"
                                            onclick="return confirm('Yakin hapus data?')">
                                            <i class="fa-solid fa-trash"></i> Hapus

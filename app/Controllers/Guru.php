@@ -14,6 +14,9 @@ class Guru extends BaseController
         $this->guruModel = new GuruModel();
     }
 
+    // =========================
+    // DATA GURU
+    // =========================
     public function data()
     {
         $data['guru'] = $this->guruModel->findAll();
@@ -27,45 +30,55 @@ class Guru extends BaseController
 
     public function simpan()
     {
-        $this->guruModel->save([
-            'id_guru' => $this->request->getPost('id_guru'),
-            'nama'    => $this->request->getPost('nama'),
-            'email'   => $this->request->getPost('email'),
-            'password'=> password_hash($this->request->getPost('password'), PASSWORD_DEFAULT)
+        $npm = str_replace(' ', '', $this->request->getPost('npm'));
+
+        if ($this->guruModel->find($npm)) {
+            return redirect()->back()->with('error', 'Data sudah ada!');
+        }
+
+        $this->guruModel->insert([
+            'npm'        => $npm,
+            'nama'       => $this->request->getPost('nama'),
+            'wali_kelas' => $this->request->getPost('wali_kelas'),
+            'email'      => $this->request->getPost('email'),
+            'password'   => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT)
         ]);
 
+        return redirect()->back()->with('success', 'Data berhasil disimpan!');
+    }
+
+    public function hapus($npm)
+    {
+        $this->guruModel->delete($npm);
         return redirect()->to('/guru/data');
     }
 
-    public function hapus($id_guru)
+    public function edit($npm)
     {
-        $this->guruModel->delete($id_guru);
-        return redirect()->to('/guru/data');
-    }
-
-    public function edit($id_guru)
-    {
-        $data['guru'] = $this->guruModel->find($id_guru);
+        $data['guru'] = $this->guruModel->find($npm);
         return view('edit_guru', $data);
     }
 
-    public function update($id_guru)
+    public function update($npm)
     {
         $data = [
-            'nama'  => $this->request->getPost('nama'),
-            'email' => $this->request->getPost('email'),
+            'nama'       => $this->request->getPost('nama'),
+            'wali_kelas' => $this->request->getPost('wali_kelas'),
+            'email'      => $this->request->getPost('email'),
         ];
 
-        if($this->request->getPost('password')){
+        if ($this->request->getPost('password')) {
             $data['password'] = password_hash($this->request->getPost('password'), PASSWORD_DEFAULT);
         }
 
-        $this->guruModel->update($id_guru, $data);
+        $this->guruModel->update($npm, $data);
 
-        return redirect()->to('/guru/data');
+        return redirect()->to('/guru/data')->with('success', 'Data berhasil diupdate!');
     }
 
-    // LOGIN
+    // =========================
+    // LOGIN GURU (FIXED)
+    // =========================
     public function login()
     {
         return view('login_guru');
@@ -78,24 +91,26 @@ class Guru extends BaseController
 
         $guru = $this->guruModel->where('email', $email)->first();
 
-        if($guru){
-            if(password_verify($password, $guru['password'])){
-                
+        if ($guru) {
+
+            if (password_verify($password, $guru['password'])) {
+
+                // 🔥 INI YANG KAMU MINTA (SUDAH DITAMBAH ROLE)
                 session()->set([
-                    'id_guru' => $guru['id_guru'],
-                    'nama'    => $guru['nama'],
-                    'npm'     => $guru['npm'],
-                    'email'   => $guru['email'],
-                    'login'   => true
+                    'npm'   => $guru['npm'],
+                    'nama'  => $guru['nama'],
+                    'email' => $guru['email'],
+                    'role'  => 'guru',   // 🔥 PENTING BUAT HAK AKSES
+                    'login' => true
                 ]);
 
                 return redirect()->to('/dashboard');
-            } else {
-                return redirect()->back()->with('error', 'Password salah');
             }
-        } else {
-            return redirect()->back()->with('error', 'Email tidak ditemukan');
+
+            return redirect()->back()->with('error', 'Password salah');
         }
+
+        return redirect()->back()->with('error', 'Email tidak ditemukan');
     }
 
     public function logout()

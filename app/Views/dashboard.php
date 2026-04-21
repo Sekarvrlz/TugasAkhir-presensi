@@ -5,13 +5,9 @@
     <title>Dashboard SmartPresence</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Google Font -->
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
@@ -26,7 +22,7 @@
             background-color: #f4f6f9;
         }
 
-        /* ================= NAVBAR ================= */
+       
         .navbar {
             width: 100%;
             height: 60px;
@@ -65,18 +61,23 @@
             font-weight: 500;
         }
 
-        /* ================= LAYOUT ================= */
+      
         .main {
             display: flex;
             margin-top: 60px;
         }
 
-        /* ================= SIDEBAR ================= */
         .sidebar {
             width: 230px;
             background: #34495e;
-            min-height: calc(100vh - 60px);
-            transition: all 0.3s ease;
+            height: calc(100vh - 60px);
+            position: fixed;
+            top: 60px;
+            left: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
         }
 
         .sidebar.hide {
@@ -101,14 +102,23 @@
         .sidebar ul li a.active {
             background: #1abc9c;
         }
+        .menu-atas {
+        list-style: none;
+        padding: 20px 0;
+        }
 
-        /* ================= CONTENT ================= */
+        .menu-bawah {
+        padding-bottom: 20px;
+            }
+
+      
         .content {
             flex: 1;
             padding: 30px;
+            margin-left: 230px;
         }
 
-        /* ================= STAT CARDS ================= */
+       
         .stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -141,7 +151,7 @@
             font-size: 14px;
         }
 
-        /* ================= MENU CARDS ================= */
+    
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -193,7 +203,7 @@
             background: #16a085;
         }
 
-        /* ================= CHART ================= */
+      
         .chart-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -213,7 +223,7 @@
             text-align: center;
         }
 
-        /* ================= MODAL ================= */
+    
         .modal {
             display: none;
             position: fixed;
@@ -272,7 +282,7 @@
         .btn.yes:hover { background: #c0392b; }
         .btn.no:hover { background: #95a5a6; }
 
-        /* ================= RESPONSIVE ================= */
+       
         @media (max-width: 768px) {
             .sidebar {
                 position: fixed;
@@ -283,11 +293,13 @@
                 padding: 20px;
             }
         }
+
+    
     </style>
 </head>
 <body>
 
-<!-- ================= NAVBAR ================= -->
+
 <div class="navbar">
     <div class="nav-left">
         <button class="menu-btn" onclick="toggleSidebar()">☰</button>
@@ -300,23 +312,28 @@
 
 <div class="main">
 
-    <!-- ================= SIDEBAR ================= -->
-    <div class="sidebar" id="sidebar">
-        <ul>
+
+        <div class="sidebar">
+
+        <ul class="menu-atas">
             <li><a href="<?= base_url('dashboard') ?>" class="active">Dashboard</a></li>
             <li><a href="<?= base_url('guru/data') ?>">Data Guru</a></li>
             <li><a href="<?= base_url('siswa/data') ?>">Data Siswa</a></li>
             <li><a href="<?= base_url('presensi') ?>">Data Presensi</a></li>
             <li><a href="<?= base_url('presensi/riwayat') ?>">Laporan Presensi</a></li>
+        </ul>
+
+        <ul class="menu-bawah">
             <li>
                 <a href="#" onclick="openLogoutModal()" style="color:#e74c3c; font-weight:bold;">
                     <i class="fa-solid fa-right-from-bracket"></i> Logout
                 </a>
             </li>
         </ul>
+
     </div>
 
-    <!-- ================= CONTENT ================= -->
+ 
     <div class="content">
 
         <!-- Statistik Ringkasan -->
@@ -384,7 +401,7 @@
     </div>
 </div>
 
-<!-- ================= MODAL LOGOUT ================= -->
+
 <div id="logoutModal" class="modal">
     <div class="modal-content">
         <h3>Konfirmasi Logout</h3>
@@ -396,7 +413,6 @@
     </div>
 </div>
 
-<!-- ================= SCRIPT ================= -->
 <script>
 function toggleSidebar() {
     document.getElementById("sidebar").classList.toggle("hide");

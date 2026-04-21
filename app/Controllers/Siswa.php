@@ -17,7 +17,7 @@ class Siswa extends BaseController
     public function data()
     {
         $data['siswa'] = $this->siswaModel
-            ->orderBy('id_siswa', 'DESC')
+            ->orderBy('no_induk', 'DESC')
             ->findAll();
 
         return view('data_siswa', $data);

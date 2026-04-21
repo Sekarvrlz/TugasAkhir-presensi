@@ -6,58 +6,96 @@ use CodeIgniter\Router\RouteCollection;
  * @var RouteCollection $routes
  */
 
-// Landing Page
+// ❌ MATIKAN AUTO ROUTE BIAR AMAN
+$routes->setAutoRoute(false);
+
+// =======================
+// AUTH
+// =======================
 $routes->get('/', 'Auth::landing');
 
-// Login
 $routes->get('login', 'Auth::login');
 $routes->post('login', 'Auth::loginProcess');
 
-// Logout
 $routes->get('logout', 'Auth::logout');
 
-// Dashboard
-$routes->get('dashboard', 'Dashboard::index');
+
+// =======================
+// DASHBOARD
+// =======================
+$routes->get('dashboard', 'Dashboard::index'); // admin
+$routes->get('dashboard-guru', 'Dashboard::guru', ['filter' => 'guru']); // guru
+$routes->get('dashboard-guru', 'DashboardGuru::index');
 
 
-
-$routes->get('siswa', 'Siswa::index');
-$routes->get('siswa/tambah', 'Siswa::tambah');
-$routes->post('siswa/simpan', 'Siswa::simpan');
-$routes->get('siswa/edit/(:num)', 'Siswa::edit/$1');
-$routes->post('siswa/update/(:num)', 'Siswa::update/$1');
-$routes->get('siswa/hapus/(:num)', 'Siswa::hapus/$1');
-$routes->get('siswa/data', 'Siswa::data');
-
-$routes->get('guru/data', 'Guru::data');
-$routes->get('guru/tambah', 'Guru::tambah');
-$routes->post('guru/simpan', 'Guru::simpan');
-$routes->get('guru/hapus/(:any)', 'Guru::hapus/$1');
-$routes->get('guru/edit/(:any)', 'Guru::edit/$1');
-$routes->post('guru/update/(:any)', 'Guru::update/$1');
-$routes->get('guru/login', 'Guru::login');
-$routes->post('guru/loginProcess', 'Guru::loginProcess');
-$routes->get('guru/logout', 'Guru::logout');
+// =======================
+// SISWA
+// =======================
+$routes->group('siswa', function ($routes) {
+    $routes->get('/', 'Siswa::index');
+    $routes->get('data', 'Siswa::data');
+    $routes->get('tambah', 'Siswa::tambah');
+    $routes->post('simpan', 'Siswa::simpan');
+    $routes->get('edit/(:num)', 'Siswa::edit/$1');
+    $routes->post('update/(:num)', 'Siswa::update/$1');
+    $routes->get('hapus/(:num)', 'Siswa::hapus/$1');
+});
 
 
+// =======================
+// GURU (CRUD ADMIN)
+// =======================
+$routes->group('guru', function ($routes) {
+    $routes->get('data', 'Guru::data');
+    $routes->get('tambah', 'Guru::tambah');
+    $routes->post('simpan', 'Guru::simpan');
+    $routes->get('edit/(:any)', 'Guru::edit/$1');
+    $routes->post('update/(:any)', 'Guru::update/$1');
+    $routes->get('hapus/(:any)', 'Guru::hapus/$1');
 
-$routes->get('jadwal', 'Jadwal::index');
-$routes->get('jadwal/tambah', 'Jadwal::tambah');
-$routes->post('jadwal/simpan', 'Jadwal::simpan');
-$routes->get('jadwal/edit/(:num)', 'Jadwal::edit/$1');
-$routes->post('jadwal/update/(:num)', 'Jadwal::update/$1');
-$routes->get('jadwal/hapus/(:num)', 'Jadwal::hapus/$1');
-
-
-$routes->get('presensi', 'Presensi::index');
-$routes->get('presensi/data', 'Presensi::data');
-$routes->get('presensi/tambah', 'Presensi::tambah');
-$routes->post('presensi/simpan', 'Presensi::simpan');
-$routes->get('presensi/edit/(:segment)', 'Presensi::edit/$1');
-$routes->post('presensi/update/(:segment)', 'Presensi::update/$1');
-$routes->get('presensi/hapus/(:segment)', 'Presensi::hapus/$1');
-$routes->get('presensi/riwayat', 'Presensi::riwayat');
+    $routes->get('login', 'Guru::login');
+    $routes->post('loginProcess', 'Guru::loginProcess');
+    $routes->get('logout', 'Guru::logout');
+});
 
 
-$routes->post('api/presensi', 'Api\PresensiApi::store');
+// =======================
+// PRESENSI ADMIN (FULL)
+// =======================
+$routes->group('presensi', function ($routes) {
+    $routes->get('/', 'Presensi::index');
+    $routes->get('data', 'Presensi::data');
+    $routes->get('tambah', 'Presensi::tambah');
+    $routes->post('simpan', 'Presensi::simpan');
+    $routes->get('riwayat', 'Presensi::riwayat');
+});
+$routes->get('laporan_preview', 'Laporan::laporan_preview');
 
+// =======================
+// PRESENSI GURU (TERBATAS)
+// =======================
+$routes->group('presensi', ['filter' => 'guru'], function ($routes) {
+    $routes->get('edit/(:num)', 'Presensi::edit/$1');
+    $routes->post('update/(:num)', 'Presensi::update/$1');
+    $routes->get('cetak', 'Presensi::cetak');
+});
+
+
+// =======================
+// JADWAL
+// =======================
+$routes->group('jadwal', function ($routes) {
+    $routes->get('/', 'Jadwal::index');
+    $routes->get('tambah', 'Jadwal::tambah');
+    $routes->post('simpan', 'Jadwal::simpan');
+    $routes->get('edit/(:num)', 'Jadwal::edit/$1');
+    $routes->post('update/(:num)', 'Jadwal::update/$1');
+    $routes->get('hapus/(:num)', 'Jadwal::hapus/$1');
+});
+
+
+// =======================
+// API
+// =======================
+$routes->get('api/test', 'Api\PresensiApi::test');
+$routes->post('api/presensi', 'Api\PresensiApi::store');;

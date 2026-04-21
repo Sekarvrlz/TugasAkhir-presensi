@@ -6,14 +6,17 @@ use CodeIgniter\Model;
 
 class SiswaModel extends Model
 {
-    protected $table      = 'siswa';
-    protected $primaryKey = 'id_siswa';   // Sesuai dengan database
-    protected $returnType = 'array';
-    protected $allowedFields = [
-        'nama',
-        'no_induk',
-        'kelas',
-        'id_rfid',
-        'foto'
-    ];
+    protected $table = 'siswa';
+    protected $primaryKey = 'no_induk';
+    protected $allowedFields = ['nama', 'no_induk', 'kelas', 'foto', 'id_rfid'];
+
+    // (optional) kalau mau dipakai nanti
+    public function getWithPresensi()
+    {
+        return $this->db->table('presensi')
+            ->select('presensi.*, siswa.nama, siswa.kelas')
+            ->join('siswa', 'siswa.no_induk = presensi.id_siswa', 'left')
+            ->get()
+            ->getResultArray();
+    }
 }

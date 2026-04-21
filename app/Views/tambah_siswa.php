@@ -68,12 +68,17 @@
             margin-top: 60px;
         }
 
-        /* ================= SIDEBAR ================= */
         .sidebar {
             width: 230px;
             background: #34495e;
-            min-height: calc(100vh - 60px);
-            transition: all 0.3s ease;
+            height: calc(100vh - 60px);
+            position: fixed;
+            top: 60px;
+            left: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
         }
 
         .sidebar.hide {
@@ -98,12 +103,21 @@
         .sidebar ul li a.active {
             background: #1abc9c;
         }
-
-        /* ================= CONTENT ================= */
-        .content {
-            flex: 1;
-            padding: 30px;
+        .menu-atas {
+        list-style: none;
+        padding: 20px 0;
         }
+
+        .menu-bawah {
+        padding-bottom: 20px;
+        }
+
+        .content {
+        flex: 1;
+        padding: 30px;
+        margin-left: 230px;
+        }
+
 
         /* ================= FORM CARD ================= */
         .form-container {
@@ -256,7 +270,7 @@
         <div class="title">Sistem Presensi Siswa</div>
     </div>
     <div class="logo">
-        <img src="<?= base_url('logo.png') ?>" alt="Logo">
+        <img src="<?= base_url('assets/logo sekolah.png') ?>" alt="Logo">
     </div>
 </div>
 
@@ -271,6 +285,13 @@
             <li><a href="<?= base_url('siswa/tambah') ?>">Tambah Siswa</a></li>
             <li><a href="<?= base_url('presensi') ?>">Data Presensi</a></li>
             <li><a href="<?= base_url('presensi/riwayat') ?>">Laporan Presensi</a></li>
+        </ul>
+        <ul class="menu-bawah">
+            <li>
+                <a href="#" onclick="openLogoutModal()" style="color:#e74c3c; font-weight:bold;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </li>
         </ul>
     </div>
 

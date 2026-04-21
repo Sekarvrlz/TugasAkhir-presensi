@@ -65,25 +65,26 @@
             margin-top: 60px;
         }
 
-        /* Sidebar */
-        .sidebar {
-            width: 220px;
+         .sidebar {
+            width: 230px;
             background: #34495e;
-            min-height: calc(100vh - 60px);
-            transition: 0.3s;
+            height: calc(100vh - 60px);
+            position: fixed;
+            top: 60px;
+            left: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
         }
 
         .sidebar.hide {
-            margin-left: -220px;
+            margin-left: -230px;
         }
 
         .sidebar ul {
             list-style: none;
             padding: 20px 0;
-        }
-
-        .sidebar ul li {
-            margin: 10px 0;
         }
 
         .sidebar ul li a {
@@ -92,18 +93,29 @@
             color: #ecf0f1;
             text-decoration: none;
             transition: 0.3s;
+            font-size: 14px;
         }
 
         .sidebar ul li a:hover,
         .sidebar ul li a.active {
             background: #1abc9c;
         }
+        .menu-atas {
+        list-style: none;
+        padding: 20px 0;
+        }
+
+        .menu-bawah {
+        padding-bottom: 20px;
+        }
 
         /* Content */
         .content {
             flex: 1;
             padding: 30px;
+            margin-left: 230px;
         }
+
 
         .content h2 {
             margin-bottom: 20px;
@@ -227,7 +239,7 @@
         <div class="title">Sistem Presensi Siswa</div>
     </div>
     <div class="logo">
-        <img src="<?= base_url('logo.png') ?>" alt="Logo">
+        <img src="<?= base_url('assets/logo.png') ?>" alt="Logo">
     </div>
 </div>
 
@@ -239,6 +251,13 @@
             <li><a href="<?= base_url('siswa/data') ?>">Data Siswa</a></li>
             <li><a href="<?= base_url('presensi') ?>">Data Presensi</a></li>
             <li><a href="<?= base_url('presensi/riwayat') ?>" class="active">Laporan Presensi</a></li>
+        </ul>
+        <ul class="menu-bawah">
+            <li>
+                <a href="#" onclick="openLogoutModal()" style="color:#e74c3c; font-weight:bold;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </li>
         </ul>
     </div>
 
@@ -293,7 +312,7 @@
         <!-- Filter & Print Section -->
         <div class="filter-section">
             <h3>Filter & Cetak Laporan</h3>
-            <form action="<?= base_url('presensi/cetak') ?>" method="GET" target="_blank">
+            <form action="<?= base_url('laporan_preview') ?>" method="GET" target="_blank">
                 <div class="filter-group">
                     <label for="tanggal_mulai">Dari Tanggal:</label>
                     <input type="date" name="tanggal_mulai" required>

@@ -7,9 +7,15 @@ use CodeIgniter\Model;
 class GuruModel extends Model
 {
     protected $table = 'data_guru';
-    protected $primaryKey = 'id_guru';
+    protected $primaryKey = 'npm';
 
-    protected $allowedFields = ['id_guru', 'nama', 'npm', 'email', 'password'];
+    protected $allowedFields = [
+        'npm',
+        'nama',
+        'wali_kelas',
+        'email',
+        'password'
+    ];
 
     protected $useTimestamps = false;
 }

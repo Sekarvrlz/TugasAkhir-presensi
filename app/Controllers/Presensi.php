@@ -36,14 +36,13 @@ class Presensi extends BaseController
         return view('data_presensi', $data);
     }
 
-    // Alias agar URL /presensi/data tetap bisa digunakan
     public function data()
     {
         return $this->index();
     }
 
     // =======================
-    // TAMBAH PRESENSI
+    // TAMBAH
     // =======================
     public function tambah()
     {
@@ -60,7 +59,8 @@ class Presensi extends BaseController
     public function simpan()
     {
         $this->presensiModel->insert([
-            'id_siswa'    => $this->request->getPost('id_siswa'),
+            // ✅ FIX: pakai no_induk
+            'no_induk'    => $this->request->getPost('no_induk'),
             'id_guru'     => $this->request->getPost('id_guru'),
             'id_presensi' => $this->request->getPost('id_presensi'),
             'tanggal'     => $this->request->getPost('tanggal'),
@@ -73,14 +73,14 @@ class Presensi extends BaseController
     }
 
     // =======================
-    // EDIT PRESENSI
+    // EDIT
     // =======================
     public function edit($id)
     {
         $presensi = $this->presensiModel->find($id);
 
         if (!$presensi) {
-            throw PageNotFoundException::forPageNotFound('Data presensi tidak ditemukan');
+            throw PageNotFoundException::forPageNotFound('Data tidak ditemukan');
         }
 
         $data = [
@@ -97,7 +97,8 @@ class Presensi extends BaseController
     public function update($id)
     {
         $this->presensiModel->update($id, [
-            'id_siswa'    => $this->request->getPost('id_siswa'),
+            // ✅ FIX
+            'no_induk'    => $this->request->getPost('no_induk'),
             'id_guru'     => $this->request->getPost('id_guru'),
             'id_presensi' => $this->request->getPost('id_presensi'),
             'tanggal'     => $this->request->getPost('tanggal'),
@@ -105,28 +106,28 @@ class Presensi extends BaseController
         ]);
 
         return redirect()->to(base_url('presensi'))
-            ->with('success', 'Data presensi berhasil diperbarui');
+            ->with('success', 'Data berhasil diupdate');
     }
 
     // =======================
-    // HAPUS PRESENSI
+    // HAPUS
     // =======================
     public function hapus($id)
     {
         $presensi = $this->presensiModel->find($id);
 
         if (!$presensi) {
-            throw PageNotFoundException::forPageNotFound('Data presensi tidak ditemukan');
+            throw PageNotFoundException::forPageNotFound('Data tidak ditemukan');
         }
 
         $this->presensiModel->delete($id);
 
         return redirect()->to(base_url('presensi'))
-            ->with('success', 'Data presensi berhasil dihapus');
+            ->with('success', 'Data berhasil dihapus');
     }
 
     // =======================
-    // RIWAYAT / LAPORAN PRESENSI
+    // RIWAYAT
     // =======================
     public function riwayat()
     {
@@ -143,26 +144,56 @@ class Presensi extends BaseController
         return view('riwayat_presensi', $data);
     }
 
-    // =======================
-    // CETAK LAPORAN PRESENSI
-    // =======================
     public function cetak()
     {
-        $mulai   = $this->request->getGet('tanggal_mulai');
-        $selesai = $this->request->getGet('tanggal_selesai');
-
-        if (!$mulai || !$selesai) {
-            return redirect()->to(base_url('presensi/riwayat'))
-                ->with('error', 'Silakan pilih rentang tanggal terlebih dahulu.');
+        if (session()->get('role') !== 'guru') {
+            return redirect()->to('/logout');
         }
 
-        $data = [
-            'title'            => 'Cetak Laporan Presensi',
-            'presensi'         => $this->presensiModel->getByTanggal($mulai, $selesai),
-            'tanggal_mulai'    => $mulai,
-            'tanggal_selesai'  => $selesai
-        ];
+        $tanggal_mulai   = $this->request->getGet('tanggal_mulai');
+        $tanggal_selesai = $this->request->getGet('tanggal_selesai');
 
-        return view('cetak_laporan_presensi', $data);
+        $db = \Config\Database::connect();
+        $builder = $db->table('presensi p');
+
+        $builder->select('p.tanggal, p.status, s.nama');
+        $builder->join('siswa s', 's.no_induk = p.no_induk');
+
+        if (!empty($tanggal_mulai) && !empty($tanggal_selesai)) {
+            $builder->where('p.tanggal >=', $tanggal_mulai);
+            $builder->where('p.tanggal <=', $tanggal_selesai);
+        }
+
+        $builder->orderBy('s.nama', 'ASC');
+
+        $data['laporan'] = $builder->get()->getResultArray();
+
+        return view('laporan_preview_guru', $data);
+    }
+    // =======================
+    // PREVIEW
+    // =======================
+    public function laporanPreview()
+    {
+        $tanggal_mulai   = $this->request->getGet('tanggal_mulai');
+        $tanggal_selesai = $this->request->getGet('tanggal_selesai');
+
+        $db = \Config\Database::connect();
+
+        $builder = $db->table('presensi p');
+
+        $builder->select('p.tanggal, p.status, s.nama');
+
+        // ✅ FIX TOTAL
+        $builder->join('siswa s', 's.no_induk = p.no_induk');
+
+        $builder->where('p.tanggal >=', $tanggal_mulai);
+        $builder->where('p.tanggal <=', $tanggal_selesai);
+
+        $builder->orderBy('s.nama', 'ASC');
+
+        $data['laporan'] = $builder->get()->getResultArray();
+
+        return view('presensi/laporan_print', $data);
     }
 }
