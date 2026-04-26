@@ -97,5 +97,4 @@ $routes->group('jadwal', function ($routes) {
 // =======================
 // API
 // =======================
-$routes->get('api/test', 'Api\PresensiApi::test');
-$routes->post('api/presensi', 'Api\PresensiApi::store');;
+$routes->match(['get','post'], 'api/test', 'Api\PresensiApi::test');
